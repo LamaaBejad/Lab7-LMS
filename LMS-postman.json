@@ -1,0 +1,1507 @@
+{
+  "info": {
+    "name": "LMS - Lab 7",
+    "description": "Run the folders in order 1 to 5.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Bootcamp",
+      "item": [
+        {
+          "name": "Add bootcamp b1 (capacity 2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"b1\",\n  \"name\": \"Java Bootcamp\",\n  \"capacity\": 2,\n  \"enrolledCount\": 0,\n  \"startDate\": \"2027-01-10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get all bootcamps",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/get",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "get"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update bootcamp b1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/update/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "update",
+                "b1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"b1\",\n  \"name\": \"Java Spring Bootcamp\",\n  \"capacity\": 2,\n  \"enrolledCount\": 0,\n  \"startDate\": \"2027-01-10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERR capacity 0 (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"b2\",\n  \"name\": \"Java Bootcamp\",\n  \"capacity\": 0,\n  \"enrolledCount\": 0,\n  \"startDate\": \"2027-01-10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERR update not found (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/update/b99",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "update",
+                "b99"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"b99\",\n  \"name\": \"Java Bootcamp\",\n  \"capacity\": 2,\n  \"enrolledCount\": 0,\n  \"startDate\": \"2027-01-10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIC get bootcamp b1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/get/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "get",
+                "b1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR get bootcamp b99 (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/get/b99",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "get",
+                "b99"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC available bootcamps",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/available",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "available"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC upcoming bootcamps",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/upcoming",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "upcoming"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR capacity bootcamp b99 (404)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/capacity/b99/5",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "capacity",
+                "b99",
+                "5"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Course",
+      "item": [
+        {
+          "name": "Add course c1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/course/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"c1\",\n  \"title\": \"Spring Boot\",\n  \"bootcampId\": \"b1\",\n  \"hours\": 40,\n  \"level\": \"beginner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add course c2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/course/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"c2\",\n  \"title\": \"Databases\",\n  \"bootcampId\": \"b1\",\n  \"hours\": 30,\n  \"level\": \"intermediate\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get all courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/course/get",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "get"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update course c1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/course/update/c1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "update",
+                "c1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"c1\",\n  \"title\": \"Spring Boot APIs\",\n  \"bootcampId\": \"b1\",\n  \"hours\": 45,\n  \"level\": \"beginner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERR wrong level (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/course/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"c3\",\n  \"title\": \"Cloud\",\n  \"bootcampId\": \"b1\",\n  \"hours\": 20,\n  \"level\": \"expert\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIC courses of bootcamp b1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/course/bootcamp/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "bootcamp",
+                "b1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR no courses for b9 (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/course/bootcamp/b9",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "bootcamp",
+                "b9"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC courses with level beginner",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/course/level/beginner",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "level",
+                "beginner"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR no advanced courses (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/course/level/advanced",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "level",
+                "advanced"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC courses with 35 hours or above",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/course/hours/35",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "hours",
+                "35"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC total hours of b1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/course/total-hours/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "total-hours",
+                "b1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR total hours of b9 (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/course/total-hours/b9",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "total-hours",
+                "b9"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Student",
+      "item": [
+        {
+          "name": "Add student s1 (gpa 4.8, completed)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/student/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"s1\",\n  \"name\": \"Sara\",\n  \"email\": \"sara@mail.com\",\n  \"age\": 22,\n  \"gpa\": 4.8,\n  \"completed\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add student s2 (gpa 3.9, not completed)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/student/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"s2\",\n  \"name\": \"Noura\",\n  \"email\": \"noura@mail.com\",\n  \"age\": 24,\n  \"gpa\": 3.9,\n  \"completed\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add student s3",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/student/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"s3\",\n  \"name\": \"Reem\",\n  \"email\": \"reem@mail.com\",\n  \"age\": 21,\n  \"gpa\": 4.6,\n  \"completed\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get all students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/get",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "get"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update student s2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/student/update/s2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "update",
+                "s2"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"s2\",\n  \"name\": \"Noura Ali\",\n  \"email\": \"noura@mail.com\",\n  \"age\": 24,\n  \"gpa\": 3.9,\n  \"completed\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERR bad email (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/student/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"s4\",\n  \"name\": \"Lama\",\n  \"email\": \"lama\",\n  \"age\": 22,\n  \"gpa\": 4.0,\n  \"completed\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERR gpa above 5 (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/student/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"s4\",\n  \"name\": \"Lama\",\n  \"email\": \"lama@mail.com\",\n  \"age\": 22,\n  \"gpa\": 5.5,\n  \"completed\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOGIC enroll s1 in b1",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/enroll/s1/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "enroll",
+                "s1",
+                "b1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC enroll s2 in b1",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/enroll/s2/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "enroll",
+                "s2",
+                "b1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR s1 already enrolled (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/enroll/s1/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "enroll",
+                "s1",
+                "b1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR bootcamp full (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/enroll/s3/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "enroll",
+                "s3",
+                "b1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR student not found (404)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/enroll/s99/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "enroll",
+                "s99",
+                "b1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC honour students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/honour",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "honour"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC students in bootcamp b1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/bootcamp/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "bootcamp",
+                "b1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR no students in b9 (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/bootcamp/b9",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "bootcamp",
+                "b9"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR complete s3 not enrolled (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/complete/s3",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "complete",
+                "s3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR complete s1 already completed (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/complete/s1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "complete",
+                "s1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR complete s99 not found (404)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/complete/s99",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "complete",
+                "s99"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR capacity less than enrolled (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/capacity/b1/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "capacity",
+                "b1",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC change capacity of b1 to 3",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/capacity/b1/3",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "capacity",
+                "b1",
+                "3"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Certification",
+      "item": [
+        {
+          "name": "LOGIC issue certificate to s1",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/issue/s1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "issue",
+                "s1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR s1 already certified (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/issue/s1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "issue",
+                "s1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR s2 not completed (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/issue/s2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "issue",
+                "s2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR s3 not enrolled (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/issue/s3",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "issue",
+                "s3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC complete s2",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/complete/s2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "complete",
+                "s2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC issue certificate to s2",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/issue/s2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "issue",
+                "s2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC certificate of s1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/student/s1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "student",
+                "s1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR no certificate for s3 (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/student/s3",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "student",
+                "s3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC certificates of bootcamp b1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/bootcamp/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "bootcamp",
+                "b1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC certificates issued after 2026-12-01",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/after/2026-12-01",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "after",
+                "2026-12-01"
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOGIC ERR no certificates after 2030-01-01 (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/after/2030-01-01",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "after",
+                "2030-01-01"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get all certifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/get",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "get"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add certification manually",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"c100\",\n  \"studentId\": \"s3\",\n  \"bootcampId\": \"b1\",\n  \"issueDate\": \"2026-12-20\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update certification c100",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/update/c100",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "update",
+                "c100"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"c100\",\n  \"studentId\": \"s3\",\n  \"bootcampId\": \"b1\",\n  \"issueDate\": \"2026-12-21\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERR future issue date (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/add",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"c101\",\n  \"studentId\": \"s3\",\n  \"bootcampId\": \"b1\",\n  \"issueDate\": \"2030-01-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete certification c100",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/certification/delete/c100",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "certification",
+                "delete",
+                "c100"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Delete",
+      "item": [
+        {
+          "name": "Delete course c2",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/course/delete/c2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "course",
+                "delete",
+                "c2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete student s3",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/delete/s3",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "delete",
+                "s3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "ERR delete student not found (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/student/delete/s99",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "student",
+                "delete",
+                "s99"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete bootcamp b1",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/v1/bootcamp/delete/b1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bootcamp",
+                "delete",
+                "b1"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
