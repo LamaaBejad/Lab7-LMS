@@ -46,8 +46,7 @@ public class CertificationService {
         return false;
     }
 
-    // Logic 1: issue a certificate to a student
-    // 0 = student not found, 1 = not enrolled in a bootcamp, 2 = has not completed, 3 = already certified, 4 = issued
+
     public int issueCertification(String studentId) {
         Student student = studentService.getStudentById(studentId);
         if (student == null) {
@@ -70,7 +69,7 @@ public class CertificationService {
         return 4;
     }
 
-    // Logic 2: the certificate of one student
+
     public Certification getCertificationByStudent(String studentId) {
         for (Certification c : certifications) {
             if (c.getStudentId().equals(studentId)) {
@@ -80,7 +79,7 @@ public class CertificationService {
         return null;
     }
 
-    // Logic 3: all certificates of one bootcamp
+
     public ArrayList<Certification> getCertificationsByBootcamp(String bootcampId) {
         ArrayList<Certification> result = new ArrayList<>();
         for (Certification c : certifications) {
@@ -91,7 +90,7 @@ public class CertificationService {
         return result;
     }
 
-    // Logic 4: certificates issued on or after a date
+
     public ArrayList<Certification> getCertificationsAfter(LocalDate date) {
         ArrayList<Certification> result = new ArrayList<>();
         for (Certification c : certifications) {

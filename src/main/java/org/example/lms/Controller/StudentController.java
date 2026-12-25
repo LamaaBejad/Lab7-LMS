@@ -53,7 +53,7 @@ public class StudentController {
         return ResponseEntity.status(404).body(new ApiResponse("student not found"));
     }
 
-    // Logic 1: enroll a student in a bootcamp
+
     @PutMapping("/enroll/{studentId}/{bootcampId}")
     public ResponseEntity<?> enrollStudent(@PathVariable String studentId, @PathVariable String bootcampId) {
         int result = studentService.enrollStudent(studentId, bootcampId);
@@ -72,7 +72,7 @@ public class StudentController {
         return ResponseEntity.status(200).body(new ApiResponse("student enrolled in the bootcamp"));
     }
 
-    // Logic 2: honour students (gpa 4.5 or above)
+
     @GetMapping("/honour")
     public ResponseEntity<?> getHonourStudents() {
         ArrayList<Student> result = studentService.getHonourStudents();
@@ -82,7 +82,7 @@ public class StudentController {
         return ResponseEntity.status(200).body(result);
     }
 
-    // Logic 3: students enrolled in one bootcamp
+
     @GetMapping("/bootcamp/{bootcampId}")
     public ResponseEntity<?> getStudentsByBootcamp(@PathVariable String bootcampId) {
         ArrayList<Student> result = studentService.getStudentsByBootcamp(bootcampId);
@@ -92,7 +92,7 @@ public class StudentController {
         return ResponseEntity.status(200).body(result);
     }
 
-    // Logic 4: mark a student as completed
+
     @PutMapping("/complete/{id}")
     public ResponseEntity<?> completeStudent(@PathVariable String id) {
         int result = studentService.completeStudent(id);

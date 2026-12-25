@@ -48,7 +48,7 @@ public class BootcampService {
         return null;
     }
 
-    // Logic 1: bootcamps that still have free seats
+
     public ArrayList<Bootcamp> getAvailableBootcamps() {
         ArrayList<Bootcamp> result = new ArrayList<>();
         for (Bootcamp b : bootcamps) {
@@ -59,7 +59,7 @@ public class BootcampService {
         return result;
     }
 
-    // Logic 2: bootcamps that start after today
+
     public ArrayList<Bootcamp> getUpcomingBootcamps() {
         ArrayList<Bootcamp> result = new ArrayList<>();
         for (Bootcamp b : bootcamps) {
@@ -70,8 +70,7 @@ public class BootcampService {
         return result;
     }
 
-    // Logic 3: change the capacity of a bootcamp
-    // 0 = not found, 1 = new capacity is less than enrolled students, 2 = changed
+
     public int changeCapacity(String id, Integer capacity) {
         Bootcamp bootcamp = getBootcampById(id);
         if (bootcamp == null) {

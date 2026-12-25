@@ -53,7 +53,7 @@ public class BootcampController {
         return ResponseEntity.status(404).body(new ApiResponse("bootcamp not found"));
     }
 
-    // Logic 1: get one bootcamp by id
+
     @GetMapping("/get/{id}")
     public ResponseEntity<?> getBootcampById(@PathVariable String id) {
         Bootcamp bootcamp = bootcampService.getBootcampById(id);
@@ -63,7 +63,7 @@ public class BootcampController {
         return ResponseEntity.status(200).body(bootcamp);
     }
 
-    // Logic 2: bootcamps that still have free seats
+
     @GetMapping("/available")
     public ResponseEntity<?> getAvailableBootcamps() {
         ArrayList<Bootcamp> result = bootcampService.getAvailableBootcamps();
@@ -73,7 +73,7 @@ public class BootcampController {
         return ResponseEntity.status(200).body(result);
     }
 
-    // Logic 3: bootcamps that start after today
+
     @GetMapping("/upcoming")
     public ResponseEntity<?> getUpcomingBootcamps() {
         ArrayList<Bootcamp> result = bootcampService.getUpcomingBootcamps();
@@ -83,7 +83,7 @@ public class BootcampController {
         return ResponseEntity.status(200).body(result);
     }
 
-    // Logic 4: change the capacity of a bootcamp
+
     @PutMapping("/capacity/{id}/{capacity}")
     public ResponseEntity<?> changeCapacity(@PathVariable String id, @PathVariable Integer capacity) {
         int result = bootcampService.changeCapacity(id, capacity);

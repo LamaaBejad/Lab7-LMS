@@ -52,8 +52,7 @@ public class StudentService {
         return null;
     }
 
-    // Logic 1: enroll a student in a bootcamp
-    // 0 = student not found, 1 = bootcamp not found, 2 = already enrolled, 3 = bootcamp is full, 4 = enrolled
+
     public int enrollStudent(String studentId, String bootcampId) {
         Student student = getStudentById(studentId);
         if (student == null) {
@@ -74,7 +73,7 @@ public class StudentService {
         return 4;
     }
 
-    // Logic 2: honour students (gpa 4.5 or above)
+
     public ArrayList<Student> getHonourStudents() {
         ArrayList<Student> result = new ArrayList<>();
         for (Student s : students) {
@@ -85,7 +84,7 @@ public class StudentService {
         return result;
     }
 
-    // Logic 3: students enrolled in one bootcamp
+
     public ArrayList<Student> getStudentsByBootcamp(String bootcampId) {
         ArrayList<Student> result = new ArrayList<>();
         for (Student s : students) {
@@ -96,8 +95,7 @@ public class StudentService {
         return result;
     }
 
-    // Logic 4: mark a student as completed
-    // 0 = not found, 1 = not enrolled in a bootcamp, 2 = already completed, 3 = completed
+
     public int completeStudent(String id) {
         Student student = getStudentById(id);
         if (student == null) {

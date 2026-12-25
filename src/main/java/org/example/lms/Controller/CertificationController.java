@@ -55,7 +55,7 @@ public class CertificationController {
         return ResponseEntity.status(404).body(new ApiResponse("certification not found"));
     }
 
-    // Logic 1: issue a certificate to a student who completed the bootcamp
+
     @PostMapping("/issue/{studentId}")
     public ResponseEntity<?> issueCertification(@PathVariable String studentId) {
         int result = certificationService.issueCertification(studentId);
@@ -74,7 +74,7 @@ public class CertificationController {
         return ResponseEntity.status(200).body(new ApiResponse("certificate issued"));
     }
 
-    // Logic 2: the certificate of one student
+
     @GetMapping("/student/{studentId}")
     public ResponseEntity<?> getCertificationByStudent(@PathVariable String studentId) {
         Certification certification = certificationService.getCertificationByStudent(studentId);
@@ -84,7 +84,7 @@ public class CertificationController {
         return ResponseEntity.status(200).body(certification);
     }
 
-    // Logic 3: all certificates of one bootcamp
+
     @GetMapping("/bootcamp/{bootcampId}")
     public ResponseEntity<?> getCertificationsByBootcamp(@PathVariable String bootcampId) {
         ArrayList<Certification> result = certificationService.getCertificationsByBootcamp(bootcampId);
@@ -94,7 +94,7 @@ public class CertificationController {
         return ResponseEntity.status(200).body(result);
     }
 
-    // Logic 4: certificates issued on or after a date (yyyy-MM-dd)
+
     @GetMapping("/after/{date}")
     public ResponseEntity<?> getCertificationsAfter(@PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate date) {
         ArrayList<Certification> result = certificationService.getCertificationsAfter(date);

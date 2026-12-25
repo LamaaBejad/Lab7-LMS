@@ -38,7 +38,6 @@ public class CourseService {
         return false;
     }
 
-    // Logic 1: all courses that belong to one bootcamp
     public ArrayList<Course> getCoursesByBootcamp(String bootcampId) {
         ArrayList<Course> result = new ArrayList<>();
         for (Course c : courses) {
@@ -49,7 +48,7 @@ public class CourseService {
         return result;
     }
 
-    // Logic 2: courses with one level
+
     public ArrayList<Course> getCoursesByLevel(String level) {
         ArrayList<Course> result = new ArrayList<>();
         for (Course c : courses) {
@@ -60,7 +59,7 @@ public class CourseService {
         return result;
     }
 
-    // Logic 3: courses with hours X or above
+
     public ArrayList<Course> getCoursesByMinHours(Integer hours) {
         ArrayList<Course> result = new ArrayList<>();
         for (Course c : courses) {
@@ -71,7 +70,6 @@ public class CourseService {
         return result;
     }
 
-    // Logic 4: total hours of all courses in one bootcamp
     public int getTotalHours(String bootcampId) {
         int total = 0;
         for (Course c : courses) {

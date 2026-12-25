@@ -53,7 +53,7 @@ public class CourseController {
         return ResponseEntity.status(404).body(new ApiResponse("course not found"));
     }
 
-    // Logic 1: all courses of one bootcamp
+
     @GetMapping("/bootcamp/{bootcampId}")
     public ResponseEntity<?> getCoursesByBootcamp(@PathVariable String bootcampId) {
         ArrayList<Course> result = courseService.getCoursesByBootcamp(bootcampId);
@@ -63,7 +63,7 @@ public class CourseController {
         return ResponseEntity.status(200).body(result);
     }
 
-    // Logic 2: courses with one level
+
     @GetMapping("/level/{level}")
     public ResponseEntity<?> getCoursesByLevel(@PathVariable String level) {
         ArrayList<Course> result = courseService.getCoursesByLevel(level);
@@ -73,7 +73,7 @@ public class CourseController {
         return ResponseEntity.status(200).body(result);
     }
 
-    // Logic 3: courses with hours X or above
+
     @GetMapping("/hours/{hours}")
     public ResponseEntity<?> getCoursesByMinHours(@PathVariable Integer hours) {
         ArrayList<Course> result = courseService.getCoursesByMinHours(hours);
@@ -83,7 +83,7 @@ public class CourseController {
         return ResponseEntity.status(200).body(result);
     }
 
-    // Logic 4: total hours of all courses in one bootcamp
+
     @GetMapping("/total-hours/{bootcampId}")
     public ResponseEntity<?> getTotalHours(@PathVariable String bootcampId) {
         int total = courseService.getTotalHours(bootcampId);
