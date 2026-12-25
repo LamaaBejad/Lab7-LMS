@@ -6,8 +6,9 @@ Data is stored in `ArrayList`s (virtual database).
 **Tech:** Spring Web, Lombok, Validation, Model / Service / Controller layers.
 
 ## UML diagram
+[LMS-UML.drawio](LMS-UML.drawio)
 
-`LMS-UML.drawio` – open it at [draw.io](https://app.diagrams.net).
+![UML](LMS-UML.png)
 
 ## Classes
 
